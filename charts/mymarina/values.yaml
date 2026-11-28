@@ -82,6 +82,14 @@ database:
   storage: 10Gi
   backupStorage: 10Gi
   storageClassName: nfs-csi-slow
+  backups:
+    # Weekly full and daily differential pgBackRest backups.
+    # Turning this off on an existing cluster deletes its backup volume, and the
+    # operator pauses reconciliation until the PostgresCluster is annotated with
+    # postgres-operator.crunchydata.com/authorizeBackupRemoval="true".
+    enabled: true
+    # Backups and WAL are kept so that any point in the last N days can be restored.
+    retentionDays: 14
 
 # --- Redis ---
 redis:

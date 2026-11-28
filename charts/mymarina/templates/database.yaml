@@ -27,8 +27,12 @@ spec:
       databases:
         - mymarina
       options: NOSUPERUSER NOCREATEDB NOCREATEROLE
+  {{- if .Values.database.backups.enabled }}
   backups:
     pgbackrest:
+      global:
+        repo1-retention-full: {{ .Values.database.backups.retentionDays | quote }}
+        repo1-retention-full-type: time
       repos:
         - name: repo1
           schedules:
@@ -42,4 +46,5 @@ spec:
               resources:
                 requests:
                   storage: {{ .Values.database.backupStorage }}
+  {{- end }}
 {{- end }}
