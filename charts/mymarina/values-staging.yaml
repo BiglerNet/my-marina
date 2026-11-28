@@ -37,6 +37,9 @@ redis:
 database:
   storage: 2Gi
   backupStorage: 2Gi
+  # Staging holds test data only, so its database is not backed up.
+  backups:
+    enabled: false
 
 setupJob:
   initialMarina:
